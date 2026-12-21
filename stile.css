@@ -1,0 +1,173 @@
+/* ==========================================================
+   Coral Draft Room · foglio di stile condiviso
+   Tutte le pagine del sito includono questo file:
+   <link rel="stylesheet" href="/stile.css">
+   Per cambiare l'aspetto del sito si modificano le variabili
+   qui sotto, non le singole pagine.
+   ========================================================== */
+
+/* 1. Variabili ------------------------------------------------ */
+:root{
+  color-scheme:light; /* il sito è sempre nero su bianco, niente modalità scura */
+
+  /* Colori: bianco e nero per struttura e testo, primari solo come accenti */
+  --bg:#fff;            /* sfondo */
+  --ink:#0a0a0a;        /* testo principale e titoli */
+  --text:#2a2a2a;       /* testo dei paragrafi */
+  --soft:#6b6b6b;       /* testo secondario, menu, date */
+  --line:#e8e8e8;       /* bordi e separatori */
+  --tint:#f5f5f5;       /* fondi leggeri: codice, riquadri */
+  --blue:#1f3dff;       /* uso raro: una parola, un link */
+  --red:#e5251b;        /* uso raro: un avviso */
+  --yellow:#ffd400;     /* solo evidenziatore, con testo nero */
+  --accent:var(--ink);  /* link ed enfasi restano neri: i primari si usano solo a mano, raramente */
+
+  /* Tipografia */
+  --font-text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-title:"Inter Tight",Inter,system-ui,sans-serif;
+  --font-code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --size-base:17px;
+  --size-small:14px;
+  --size-lead:20px;
+  --size-h1:clamp(40px,7vw,64px);
+  --size-h2:clamp(26px,4vw,34px);
+  --size-h3:21px;
+  --leading:1.6;
+
+  /* Spaziature (scala da 4px) */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+
+  /* Layout */
+  --width:760px;        /* colonna di lettura */
+  --width-wide:1120px;  /* pagine larghe, es. Laboratorio */
+  --gutter:24px;
+  --radius:10px;
+  --speed:.15s;
+}
+
+/* 2. Base ----------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:var(--size-base)/var(--leading) var(--font-text);
+  -webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;overflow-x:clip;
+}
+img,svg,video{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+
+/* 3. Tipografia ----------------------------------------------- */
+h1,h2,h3{font-family:var(--font-title);font-weight:600;color:var(--ink);margin:0}
+h1{font-size:var(--size-h1);line-height:1.1;letter-spacing:-.035em;margin-bottom:var(--s6)}
+h2{font-size:var(--size-h2);line-height:1.1;letter-spacing:-.025em;margin:var(--s7) 0 var(--s4)}
+h3{font-size:var(--size-h3);line-height:1.25;letter-spacing:-.015em;margin:var(--s6) 0 var(--s3)}
+p{margin:0 0 18px;max-width:58ch;color:var(--text)}
+p.lead{font-size:var(--size-lead);color:var(--ink)}
+small,.meta{font-size:var(--size-small);color:var(--soft)}
+.prose a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color var(--speed)}
+.prose a:hover{text-decoration-color:var(--accent);color:var(--accent)}
+blockquote{margin:var(--s5) 0;padding-left:var(--s5);border-left:2px solid var(--ink);color:var(--text)}
+code{font:.9em var(--font-code);background:var(--tint);padding:.1em .35em;border-radius:4px}
+pre{font:14px/1.55 var(--font-code);background:var(--tint);padding:var(--s4) var(--s5);border-radius:var(--radius);overflow-x:auto}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--line);margin:var(--s7) 0}
+
+/* Parole colorate nei titoli e nel testo: massimo una o due per titolo */
+.b{color:var(--blue)}
+.r{color:var(--red)}
+.y{background:linear-gradient(transparent 22%,var(--yellow) 22%,var(--yellow) 94%,transparent 94%);color:#0a0a0a;padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Segno distintivo: blocco nero con testo bianco e cursore bianco che lampeggia.
+   Uso: <h1>Titolo con <span class="box">parola<span class="cursor"></span></span></h1>
+   Un solo blocco per titolo. Vale anche per il nome del sito nell'intestazione. */
+.box{background:var(--ink);color:var(--bg);padding:0 .14em .05em;-webkit-box-decoration-break:clone;box-decoration-break:clone;white-space:nowrap}
+.cursor{display:inline-block;width:.4em;height:.8em;margin-left:.08em;vertical-align:-.02em;background:var(--bg)}
+/* Lampeggia solo nell'intro della home, poi resta fermo */
+.home:not(.calm) .hero h1 .cursor{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* 4. Struttura ------------------------------------------------ */
+.wrap{width:100%;max-width:var(--width);margin:0 auto;padding:0 var(--gutter)}
+.wrap.wide{max-width:var(--width-wide)}
+
+.site-header{padding:28px 0}
+.site-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap}
+.mark{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--font-title);letter-spacing:-.01em}
+.mark svg{width:24px;height:24px;flex:none}
+.site-nav{display:flex;gap:var(--s5);flex-wrap:wrap}
+.site-nav a{font-size:15px;color:var(--soft);padding:10px 0;transition:color var(--speed)}
+.site-nav a:hover,.site-nav a:focus-visible,.site-nav a[aria-current]{color:var(--ink)}
+
+main{flex:1;padding:var(--s8) 0 var(--s9)}
+main.center{display:flex;align-items:center}
+
+.site-footer{border-top:1px solid var(--line);padding:var(--s5) 0;font-size:var(--size-small);color:var(--soft)}
+
+/* 5. Componenti ----------------------------------------------- */
+.button{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s5);border-radius:999px;background:var(--ink);color:var(--bg);font:500 15px/1 var(--font-text);border:0;cursor:pointer}
+.button.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.post-list{list-style:none;margin:0;padding:0}
+.post-list li{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.post-list time{font-size:var(--size-small);color:var(--soft);flex:none}
+
+/* 6. Adattamenti ---------------------------------------------- */
+@media(max-width:600px){
+  .box{white-space:normal}
+  :root{--size-base:16px;--size-lead:18px;--gutter:20px}
+  main{padding:40px 0 72px}
+  .site-nav{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* 7. Homepage a banner ---------------------------------------- */
+html{scroll-behavior:smooth;height:auto}
+body{height:auto;min-height:100%}
+.home main{padding:0}
+.home .site-header{position:fixed;inset:0 0 auto 0;z-index:10;padding:16px 0;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .3s ease}
+.home.scrolled .site-header{transform:none}
+.home .site-header .wrap{max-width:var(--width-wide)}
+.home section[id]{scroll-margin-top:72px}
+
+.hero{position:relative;height:230vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{position:absolute;left:0;top:0;margin:0;transform-origin:0 0;will-change:transform;font-size:clamp(34px,9vw,132px);letter-spacing:-.04em;line-height:1.05;white-space:nowrap}
+.hero h1 .box{padding:.02em .16em .08em;white-space:nowrap}
+.hero h1 .cursor{width:.34em;height:.72em}
+.hero .intro-text{position:absolute;left:50%;right:var(--gutter);top:50%;transform:translateY(-50%);opacity:0;max-width:52ch}
+.hero .intro-text p{max-width:none;color:var(--ink);font-size:var(--size-lead);margin:0}
+.hero .down{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:var(--size-small);color:var(--soft);padding:12px}
+.hero .down:hover{color:var(--ink)}
+
+.banner{padding:var(--s8) 0;border-top:1px solid var(--line)}
+.banner .wrap{max-width:var(--width-wide)}
+.banner h2{margin:0 0 var(--s5)}
+.banner p{margin:0 0 var(--s4)}
+.about{display:grid;grid-template-columns:auto 1fr;gap:var(--s7);align-items:center}
+.photo{width:160px;height:160px;border-radius:50%;border:1.5px solid var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s5)}
+.link{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:text-decoration-color var(--speed)}
+.link:hover{text-decoration-color:var(--ink)}
+.lab .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s6);flex-wrap:wrap}
+.lab p{max-width:46ch}
+
+.filters{display:flex;gap:var(--s2);margin:0 0 var(--s6);flex-wrap:wrap}
+.chip{min-height:40px;padding:0 var(--s4);border-radius:999px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:500 14px/1 var(--font-text);cursor:pointer;transition:background var(--speed),color var(--speed)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--s6)}
+.post{border-top:1.5px solid var(--ink);padding-top:var(--s4)}
+.post[hidden]{display:none}
+.post h3{margin:var(--s2) 0 var(--s3)}
+.post p{font-size:15px;margin:0}
+.tag{font-size:var(--size-small);color:var(--soft)}
+.home .site-footer{margin-top:var(--s7)}
+
+@media(max-width:600px){
+  .about{grid-template-columns:1fr;gap:var(--s5)}
+  .photo{width:120px;height:120px}
+  .banner{padding:var(--s7) 0}
+  .home .site-nav{gap:14px}
+  .hero .intro-text{left:var(--gutter);top:46%;transform:none}
+}
