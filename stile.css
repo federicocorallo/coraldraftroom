@@ -23,8 +23,8 @@
   --accent:var(--ink);  /* link ed enfasi restano neri: i primari si usano solo a mano, raramente */
 
   /* Tipografia */
-  --font-text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-title:"Inter Tight",Inter,system-ui,sans-serif;
+  --font-text:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-title:"Atkinson Hyperlegible",system-ui,sans-serif;
   --font-code:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --size-base:17px;
   --size-small:14px;
@@ -59,7 +59,7 @@ a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
 
 /* 3. Tipografia ----------------------------------------------- */
-h1,h2,h3{font-family:var(--font-title);font-weight:600;color:var(--ink);margin:0}
+h1,h2,h3{font-family:var(--font-title);font-weight:700;color:var(--ink);margin:0}
 h1{font-size:var(--size-h1);line-height:1.1;letter-spacing:-.035em;margin-bottom:var(--s6)}
 h2{font-size:var(--size-h2);line-height:1.1;letter-spacing:-.025em;margin:var(--s7) 0 var(--s4)}
 h3{font-size:var(--size-h3);line-height:1.25;letter-spacing:-.015em;margin:var(--s6) 0 var(--s3)}
@@ -94,7 +94,7 @@ hr{border:0;border-top:1px solid var(--line);margin:var(--s7) 0}
 
 .site-header{padding:28px 0}
 .site-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap}
-.mark{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--font-title);letter-spacing:-.01em}
+.mark{display:inline-flex;align-items:center;gap:10px;font:700 17px/1 var(--font-title);letter-spacing:-.01em}
 .mark svg{width:24px;height:24px;flex:none}
 .site-nav{display:flex;gap:var(--s5);flex-wrap:wrap}
 .site-nav a{font-size:15px;color:var(--soft);padding:10px 0;transition:color var(--speed)}
@@ -106,7 +106,7 @@ main.center{display:flex;align-items:center}
 .site-footer{border-top:1px solid var(--line);padding:var(--s5) 0;font-size:var(--size-small);color:var(--soft)}
 
 /* 5. Componenti ----------------------------------------------- */
-.button{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s5);border-radius:999px;background:var(--ink);color:var(--bg);font:500 15px/1 var(--font-text);border:0;cursor:pointer}
+.button{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s5);border-radius:999px;background:var(--ink);color:var(--bg);font:700 15px/1 var(--font-text);border:0;cursor:pointer}
 .button.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .post-list{list-style:none;margin:0;padding:0}
 .post-list li{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s4) 0;border-bottom:1px solid var(--line)}
@@ -154,7 +154,7 @@ body{height:auto;min-height:100%}
 .lab p{max-width:46ch}
 
 .filters{display:flex;gap:var(--s2);margin:0 0 var(--s6);flex-wrap:wrap}
-.chip{min-height:40px;padding:0 var(--s4);border-radius:999px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:500 14px/1 var(--font-text);cursor:pointer;transition:background var(--speed),color var(--speed)}
+.chip{min-height:40px;padding:0 var(--s4);border-radius:999px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:700 14px/1 var(--font-text);cursor:pointer;transition:background var(--speed),color var(--speed)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:var(--s6)}
 .post{border-top:1.5px solid var(--ink);padding-top:var(--s4)}
